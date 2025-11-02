@@ -1,0 +1,17 @@
+diffdrive_arduino:
+  ros__parameters:
+    serial_port: "/dev/ttyUSB0"
+    baud_rate: 57600
+    wheel_separation: 0.18     # khoảng cách 2 bánh xe (m)
+    wheel_radius: 0.033        # bán kính bánh xe (m)
+    encoder_resolution: 330    # xung/chu kỳ
+    left_wheel_joint: "left_wheel_joint"
+    right_wheel_joint: "right_wheel_joint"
+    publish_rate: 50.0
+    odom_frame_id: "odom"
+    base_frame_id: "base_link"
+    cmd_vel_timeout: 0.25
+    use_pid: true
+    Kp: 20.0
+    Ki: 5.0
+    Kd: 0.5

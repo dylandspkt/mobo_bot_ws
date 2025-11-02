@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ROS 2 Control hardware interface for Arduino-based differential drive robot -->
+  <ros2_control name="diffdrive_arduino_system" type="system">
+
+    <hardware>
+      <!-- Plugin for diffdrive_arduino hardware interface -->
+      <plugin>diffdrive_arduino/DiffDriveArduinoHardware</plugin>
+
+      <!-- Serial connection parameters -->
+      <param name="port">/dev/ttyUSB0</param>                <!-- Cổng serial Arduino -->
+      <param name="baud_rate">115200</param>                 <!-- Baudrate khớp với firmware Arduino -->
+      <param name="enc_counts_per_rev">330</param>           <!-- Số xung mỗi vòng encoder -->
+      <param name="timeout">100</param>                      <!-- Timeout đọc serial (ms) -->
+    </hardware>
+
+    <!-- Left wheel joint -->
+    <joint name="left_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10.0</param>
+        <param name="max">10.0</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <!-- Right wheel joint -->
+    <joint name="right_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10.0</param>
+        <param name="max">10.0</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+  </ros2_control>
+
+</robot>
